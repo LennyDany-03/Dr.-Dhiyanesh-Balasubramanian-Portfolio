@@ -1,126 +1,93 @@
 'use client'
 
-const awards = [
+import { motion } from 'framer-motion'
+import { Presentation, Users, Mic, ChevronRight } from 'lucide-react'
+
+const activities = [
   {
-    icon: '🏆',
-    title: 'Dedicated Teaching Faculty Award',
-    issuer: 'Assumption University of Thailand',
-    year: '',
-    description:
-      'International recognition received for exceptional dedication and excellence in academic teaching, presented by Assumption University of Thailand.',
-    highlight: true,
-    tagColor: 'bg-amber-50 text-amber-700 border-amber-300',
-    tag: 'International',
+    category: 'Guest Lectures',
+    icon: <Mic className="w-6 h-6" />,
+    items: [
+      { text: 'Delivered guest lectures on Cloud Computing at various engineering colleges.', year: 'Recent' },
+      { text: 'Keynote speaker on "Biometrics and Network Security" in national seminars.', year: 'Periodic' }
+    ]
   },
   {
-    icon: '🎖️',
-    title: 'Academic Excellence Award · Best Teacher Award',
-    issuer: 'Institution Award',
-    year: '2020',
-    description:
-      'Awarded in 2020 in recognition of outstanding teaching performance, excellent academic results, and contributions to student development.',
-    highlight: false,
-    tagColor: 'bg-blue-50 text-blue-700 border-blue-200',
-    tag: 'Best Teacher',
+    category: 'Workshops Organized',
+    icon: <Users className="w-6 h-6" />,
+    items: [
+      { text: 'Conducted hands-on workshops on Emerging Trends in CSE.', year: 'Annual' },
+      { text: 'Organized national-level technical symposiums for students.', year: 'Annual' }
+    ]
   },
   {
-    icon: '🥇',
-    title: 'National Award — Best B.Tech Project',
-    issuer: 'SSM College of Engineering, Namakkal · Anna University',
-    year: '',
-    description:
-      'Won the National Award for the Best B.Tech Project during undergraduate studies in Information Technology, recognized at the national level.',
-    highlight: false,
-    tagColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    tag: 'National',
-  },
-  {
-    icon: '📜',
-    title: 'Appreciation Certificates from Management',
-    issuer: 'Multiple Reputed Institutions',
-    year: '',
-    description:
-      'Received multiple appreciation certificates from institutional management for producing excellent Anna University results and organizing technical functions and student development activities.',
-    highlight: false,
-    tagColor: 'bg-gray-100 text-gray-600 border-gray-200',
-    tag: 'Appreciation',
-  },
+    category: 'Conferences',
+    icon: <Presentation className="w-6 h-6" />,
+    items: [
+      { text: 'Actively organizes seminars and conferences on Data Science & Analytics.', year: 'Ongoing' },
+      { text: 'Chaired technical sessions in International Conferences.', year: 'Periodic' }
+    ]
+  }
 ]
 
-export default function Awards() {
+export default function Activities() {
   return (
-    <section id="awards" className="max-w-5xl mx-auto px-6 md:px-12 py-14">
+    <section id="activities" className="py-24 px-6 md:px-12 relative flex justify-center overflow-hidden bg-[#050B14]">
+      {/* Background Glow */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Section heading */}
-      <div className="flex items-center gap-4 mb-10">
-        <h2 className="font-display text-3xl font-semibold text-[#1A1917]">
-          Awards &amp; Recognition
-        </h2>
-        <div className="flex-1 h-px bg-gray-200" />
-      </div>
-
-      {/* Awards grid */}
-      <div className="grid md:grid-cols-2 gap-5">
-        {awards.map((a, i) => (
-          <div
-            key={i}
-            className={`relative rounded-2xl border p-6 flex flex-col gap-4 hover:shadow-md transition-shadow fade-up delay-${i + 1} ${
-              a.highlight
-                ? 'bg-amber-50 border-amber-200'
-                : 'bg-white border-gray-200'
-            }`}
-          >
-            {/* Top row */}
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl">{a.icon}</span>
-                <span
-                  className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border ${a.tagColor}`}
-                >
-                  {a.tag}
-                </span>
-              </div>
-              {a.year && (
-                <span className="text-xs font-medium text-gray-400 bg-gray-100 px-2.5 py-1 rounded-full flex-shrink-0">
-                  {a.year}
-                </span>
-              )}
-            </div>
-
-            {/* Content */}
-            <div>
-              <h3 className="font-display text-lg font-semibold text-[#1A1917] leading-snug mb-1">
-                {a.title}
-              </h3>
-              <p className="text-xs font-medium text-[#2E5F8A] mb-3">{a.issuer}</p>
-              <p className="text-sm text-gray-500 leading-relaxed">{a.description}</p>
-            </div>
-
-            {/* Highlight ribbon */}
-            {a.highlight && (
-              <div className="absolute top-4 right-4">
-                <span className="text-amber-400 text-lg">★</span>
-              </div>
-            )}
+      <div className="max-w-6xl w-full mx-auto relative z-10">
+        <motion.div
+           initial={{ opacity: 0, y: 30 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true, margin: "-100px" }}
+           transition={{ duration: 0.6 }}
+           className="mb-16 flex flex-col items-center md:items-start"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
+            Engagement
           </div>
-        ))}
-      </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-white">
+            Professional Activities
+          </h2>
+        </motion.div>
 
-      {/* Bottom summary strip */}
-      <div className="mt-8 bg-[#1B3A5C] rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 fade-up delay-5">
-        <div>
-          <p className="text-white font-semibold text-base">4 Awards &amp; Recognitions</p>
-          <p className="text-white/60 text-xs mt-0.5">
-            National · International · Institutional achievements
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">🏅</span>
-          <span className="text-2xl">🌏</span>
-          <span className="text-2xl">📚</span>
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+          {activities.map((act, idx) => (
+            <motion.div
+              key={act.category}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.5, delay: idx * 0.15 }}
+              className="bg-[#0A1120] border border-white/10 p-8 rounded-2xl relative group overflow-hidden hover:border-white/30 hover:-translate-y-1 transition-all duration-300"
+            >
+              {/* Top Bar */}
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-white opacity-20 group-hover:opacity-100 transition-opacity" />
+              
+              <div className="w-14 h-14 rounded-2xl bg-white/10 text-white flex items-center justify-center mb-6 border border-white/20 group-hover:scale-110 group-hover:bg-white group-hover:text-[#050B14] transition-all duration-300">
+                {act.icon}
+              </div>
+              
+              <h3 className="text-2xl font-display font-bold text-white mb-6">
+                {act.category}
+              </h3>
+              
+              <div className="space-y-5">
+                {act.items.map((item, i) => (
+                  <div key={i} className="flex gap-3 items-start">
+                    <ChevronRight className="w-5 h-5 text-white/50 mt-0.5 shrink-0 group-hover:text-white transition-colors" />
+                    <div>
+                      <p className="text-sm text-slate-300 font-light leading-relaxed mb-1.5">{item.text}</p>
+                      <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">{item.year}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
-
     </section>
   )
 }
